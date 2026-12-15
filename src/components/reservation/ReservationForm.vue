@@ -2,6 +2,7 @@
 import { CircleAlert } from 'lucide-vue-next'
 import type { ReservationFormState, Room } from '../../types'
 import { toPersianDigits } from '../../utils'
+import JalaliDatePickers from './JalaliDatePickers.vue'
 
 defineProps<{
   rooms: Room[]
@@ -48,16 +49,10 @@ defineEmits<{ submit: []; close: [] }>()
           </option>
         </select>
       </label>
-      <div class="field-grid">
-        <label>
-          <span>تاریخ ورود (شمسی)</span>
-          <input v-model="arrivalText" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۲۴" />
-        </label>
-        <label>
-          <span>تاریخ خروج (شمسی)</span>
-          <input v-model="departureText" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۲۶" />
-        </label>
-      </div>
+      <JalaliDatePickers
+        v-model:arrival-text="arrivalText"
+        v-model:departure-text="departureText"
+      />
     </section>
     <section class="form-section">
       <h3>قیمت و پرداخت</h3>

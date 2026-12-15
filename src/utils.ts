@@ -1,4 +1,5 @@
 import * as jalaali from 'jalaali-js'
+import { CalendarDate, PersianCalendar } from '@internationalized/date'
 
 const persianDigits = '۰۱۲۳۴۵۶۷۸۹'
 const persianWeekdays = ['یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه', 'شنبه']
@@ -61,6 +62,19 @@ export function formatJalaliInput(key: string): string {
   const date = fromDateKey(key)
   const jalali = jalaali.toJalaali(date)
   return `${toPersianDigits(jalali.jy)}/${toPersianDigits(jalali.jm)}/${toPersianDigits(jalali.jd)}`
+}
+
+export function toPersianCalendarDate(key: string): CalendarDate {
+  const parts = getJalaliParts(key)
+  return new CalendarDate(new PersianCalendar(), parts.year, parts.month, parts.day)
+}
+
+export function formatPersianCalendarDate(value: {
+  year: number
+  month: number
+  day: number
+}): string {
+  return `${toPersianDigits(value.year)}/${toPersianDigits(value.month)}/${toPersianDigits(value.day)}`
 }
 
 export function parseJalaliInput(value: string): string | null {
