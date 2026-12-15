@@ -1,28 +1,27 @@
-# Rack - Hotel Reservation Timeline
+# سامانه رزرو هتل
 
-Persian RTL hotel reservation management interface built with Vue 3, TypeScript, Vite, and Tailwind CSS.
+یک رابط فارسی و راست‌به‌چپ برای مدیریت اتاق‌ها و رزروهای هتل، ساخته‌شده با Vue 3، TypeScript، Vite و Tailwind CSS.
 
-## Development
+## اجرا
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Validation
+## تست و ساخت
 
 ```bash
 npm test
 npm run build
 ```
 
-## GitHub Pages
+## انتشار روی GitHub Pages
 
-The project uses relative Vite asset paths and includes a GitHub Actions workflow for Pages deployment.
+پروژه با مسیرهای نسبی ساخته می‌شود. برای انتشار:
 
-1. Push the repository to a `main` branch.
-2. In GitHub, open **Settings → Pages**.
-3. Set **Source** to **GitHub Actions**.
-4. Run the **Deploy Vite site to GitHub Pages** workflow.
+1. پروژه را روی شاخه `main` پوش کنید.
+2. در تنظیمات GitHub، بخش **Pages** را باز کنید.
+3. گزینه **Source** را روی **GitHub Actions** بگذارید.
 
-The workflow builds `dist` and deploys it automatically on every push to `main`.
+workflow موجود، پروژه را به‌صورت خودکار build و روی GitHub Pages منتشر می‌کند.
